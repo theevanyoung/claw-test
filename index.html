@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Light Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="flash-overlay"></div>
+
+  <div class="app">
+    <header>
+      <h1>Traffic Light Detector</h1>
+      <p class="subtitle">Point your camera at a traffic light to detect its state</p>
+    </header>
+
+    <main>
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay-canvas"></canvas>
+        <div id="roi-box" class="roi-box">
+          <span class="roi-label">Detection Zone</span>
+        </div>
+        <div id="camera-placeholder" class="camera-placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <p>Camera access required</p>
+          <button id="start-btn" class="btn btn-primary">Start Camera</button>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <div class="traffic-light-display">
+          <div class="light-housing">
+            <div class="light red" id="light-red"></div>
+            <div class="light yellow" id="light-yellow"></div>
+            <div class="light green" id="light-green"></div>
+          </div>
+        </div>
+
+        <div class="detection-info">
+          <div class="state-label" id="state-label">Waiting for camera...</div>
+          <div class="confidence-bar-container">
+            <label>Confidence</label>
+            <div class="confidence-bar">
+              <div class="confidence-fill" id="confidence-fill"></div>
+            </div>
+            <span id="confidence-value">0%</span>
+          </div>
+          <div class="color-readings" id="color-readings">
+            <div class="reading">
+              <span class="reading-dot" style="background:#ef4444"></span>
+              Red: <span id="red-val">0</span>
+            </div>
+            <div class="reading">
+              <span class="reading-dot" style="background:#eab308"></span>
+              Yellow: <span id="yellow-val">0</span>
+            </div>
+            <div class="reading">
+              <span class="reading-dot" style="background:#22c55e"></span>
+              Green: <span id="green-val">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="sensitivity-control">
+          <label for="sensitivity">Detection Sensitivity</label>
+          <input type="range" id="sensitivity" min="1" max="100" value="50">
+        </div>
+        <button id="stop-btn" class="btn btn-secondary" disabled>Stop Camera</button>
+      </div>
+
+      <div class="history-panel">
+        <h3>Change History</h3>
+        <div id="history-list" class="history-list">
+          <p class="history-empty">No changes detected yet</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
